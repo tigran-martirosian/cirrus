@@ -1,7 +1,7 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="brand/lockup-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="brand/lockup-light.svg">
-  <img alt="Cirrus" src="brand/lockup-light.svg" height="36">
+  <source media="(prefers-color-scheme: dark)" srcset="brand/lockup-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="brand/lockup-light.png">
+  <img alt="Cirrus" src="brand/lockup-light.png" height="36">
 </picture>
 
 <p>
