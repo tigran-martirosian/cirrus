@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="brand/hero-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="brand/hero-light.png">
-    <img alt="Cirrus — Offline web supply-chain auditor and $0 MCP guard" src="brand/hero-light.png" width="540">
+    <img alt="Cirrus — Offline web security auditor and MCP server" src="brand/hero-light.png" width="540">
   </picture>
 </p>
 
@@ -23,14 +23,14 @@
   <a href="SECURITY.md">Security</a>
 </p>
 
-`cirrus` is a zero-dependency Python CLI and MCP server for defensive web security audits. It inspects captured web pages and HAR archives offline to expose client-side supply-chain risk, and enforces code-level `$0`-moved guardrails when verifying authorized staging apps.
+`cirrus` is a zero-dependency Python CLI and MCP server for defensive web security audits. It inspects saved web pages, response headers, JavaScript, and HAR archives offline to expose client-side risks, and includes a safe staging verifier that blocks payment routes and real card numbers in code.
 
 ## What it catches
 
 - **Untrusted scripts on sensitive forms:** Inventories every third-party script sharing the page with payment or login inputs, flagging missing integrity hashes, unpinned CDN versions, and public cloud-bucket scripts touching card fields.
 - **Hidden code inside tag managers and A/B bundles:** Parses compiled Google Tag Manager containers and CRO scripts offline from HAR captures to spot raw input listeners, incomplete field blocklists, and cross-origin data relays.
 - **Broken browser protections:** Catches missing or report-only Content-Security-Policy headers, permissive `unsafe-inline` or `unsafe-eval` rules, session cookies missing security flags, exposed source maps, and unmasked session replay on payment inputs.
-- **Server price-trust bugs without spending a cent:** Checks explicitly allowlisted staging endpoints with exact `Decimal` math while blocking payment-commit routes, destructive endpoints, and real card numbers in code.
+- **Checkout price bugs without charging a card:** Tests explicitly allowlisted staging endpoints with exact `Decimal` math while blocking payment submission routes, destructive endpoints, and valid credit card numbers in code.
 
 ## Quickstart
 
@@ -61,8 +61,8 @@ cirrus 0.1.0 · offline audit
 ## Commands
 
 - **`cirrus audit`** — Runs completely offline over saved HTML, response headers, JavaScript, and HAR files. Outputs JSON, SARIF 2.1.0 (for GitHub Code Scanning), Markdown, or a single-file HTML report.
-- **`cirrus verify`** — Runs controlled pre-commit checks against authorized staging hosts or local fixtures (`--emit-template` writes a reviewable spec offline before sending any request).
-- **`cirrus mcp`** — Exposes four deterministic audit tools over stdio MCP with a hard `4 KB` JSON response cap so raw HTML cannot flood an AI agent's context window.
+- **`cirrus verify`** — Runs controlled staging checks against explicitly allowlisted endpoints before payment submission (`--emit-template` writes a reviewable spec offline before sending any request).
+- **`cirrus mcp`** — Exposes four deterministic audit tools to AI agents over stdio MCP with a hard `4 KB` JSON response cap so raw HTML cannot flood an agent's context window.
 - **`cirrus report`** — Builds Markdown and self-contained HTML reports from existing surface JSON and optional active findings.
 
 ## Safety boundaries
@@ -70,7 +70,7 @@ cirrus 0.1.0 · offline audit
 Every guardrail is enforced in code:
 
 - **Offline by default:** `cirrus audit` and `cirrus report` make zero network requests.
-- **`$0` moved:** Payment-commit and destructive routes (`process.php`, `/charge`, `/pay`, `refund`, `void`, `delete`, unscoped `ajax.php`) are blocked, redirects are refused, request counts are capped, and Luhn-valid card numbers are rejected before any socket opens.
+- **No payments or live charges:** Payment submission and destructive routes (`process.php`, `/charge`, `/pay`, `refund`, `void`, `delete`, unscoped `ajax.php`) are blocked in code, redirects are refused, request counts are capped, and valid credit card numbers are rejected before any connection opens.
 - **No WAF bypass:** Blocked or challenged pages are logged separately as unreached.
 - **Proof separated from leads:** Confirmed client-side findings (backed by DOM, header, or HAR evidence) stay separate from server-side checks that require source or staging review.
 
