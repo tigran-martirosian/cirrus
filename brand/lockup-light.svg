@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="154" height="40" viewBox="0 0 154 40" role="img">
+  <title>Cirrus</title>
+  <g transform="translate(2 4) scale(0.03125)"><path d="M 936.90 370.00 A 448.00 448.00 0 1 0 271.43 889.93 A 22.00 22.00 0 0 0 299.29 856.32 A 381.16 381.16 0 1 1 897.55 388.90 A 22.00 22.00 0 0 0 936.90 370.00 Z" fill="#e07b93"/><path d="M 918.52 573.01 A 342.00 342.00 0 1 0 472.85 921.20 A 20.24 20.24 0 0 0 491.68 886.13 A 253.16 253.16 0 1 1 879.93 582.79 A 20.24 20.24 0 0 0 918.52 573.01 Z" fill="#cf4561"/><circle cx="649.91" cy="688.51" r="214.00" fill="#8d1d42"/></g>
+  <text x="46" y="29" fill="#0f172a" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="27" font-weight="700" letter-spacing="-0.6">Cirrus</text>
+</svg>

@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cirrus-audit"
+version = "0.1.0"
+description = "Offline web supply-chain auditor and fail-closed zero-dollar MCP verification guard."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [{ name = "Tigran Martirosian" }]
+keywords = ["security", "appsec", "pci-dss", "csp", "sri", "har", "sarif", "mcp"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+]
+dependencies = []
+
+[project.scripts]
+cirrus = "cirrus.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/tigran-martirosian/cirrus"
+Repository = "https://github.com/tigran-martirosian/cirrus"
+Issues = "https://github.com/tigran-martirosian/cirrus/issues"
+
+[tool.setuptools.packages.find]
+include = ["cirrus*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B"]
+ignore = ["E501"]

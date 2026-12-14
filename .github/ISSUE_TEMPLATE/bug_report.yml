@@ -1,0 +1,25 @@
+name: Bug report
+description: Report a bug or false positive using synthetic sample input.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Please use synthetic `*.example.test` inputs only. Never paste private captures, cookies, or real customer domains.
+  - type: dropdown
+    id: command
+    attributes:
+      label: Command
+      options:
+        - cirrus audit
+        - cirrus verify
+        - cirrus mcp
+        - cirrus report
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal synthetic reproduction
+      placeholder: Command run, synthetic HTML/HAR snippet, expected result, and observed result.
+    validations:
+      required: true

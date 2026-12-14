@@ -1,0 +1,76 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/lockup-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="brand/lockup-light.svg">
+  <img alt="Cirrus" src="brand/lockup-light.svg" height="36">
+</picture>
+
+<p>
+  <a href="#quickstart">Quickstart</a> ·
+  <a href="#commands">Commands</a> ·
+  <a href="#safety-boundaries">Safety</a> ·
+  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="SECURITY.md">Security</a>
+</p>
+
+`cirrus` is a zero-dependency Python CLI and MCP server for defensive web security audits. It inspects captured web pages and HAR archives offline to expose client-side supply-chain risk, and enforces code-level `$0`-moved guardrails when verifying authorized staging apps.
+
+## What it catches
+
+- **Untrusted scripts on sensitive forms:** Inventories every third-party script sharing the page with payment or login inputs, flagging missing integrity hashes, unpinned CDN versions, and public cloud-bucket scripts touching card fields.
+- **Hidden code inside tag managers and A/B bundles:** Parses compiled Google Tag Manager containers and CRO scripts offline from HAR captures to spot raw input listeners, incomplete field blocklists, and cross-origin data relays.
+- **Broken browser protections:** Catches missing or report-only Content-Security-Policy headers, permissive `unsafe-inline` or `unsafe-eval` rules, session cookies missing security flags, exposed source maps, and unmasked session replay on payment inputs.
+- **Server price-trust bugs without spending a cent:** Checks explicitly allowlisted staging endpoints with exact `Decimal` math while blocking payment-commit routes, destructive endpoints, and real card numbers in code.
+
+## Quickstart
+
+Requires Python 3.11+ with zero external dependencies.
+
+```bash
+pip install .
+cirrus audit \
+  --capture-dir examples/synthetic-checkout \
+  --target-host shop.example.test \
+  --sarif report.sarif \
+  --html report.html
+```
+
+Output on the included synthetic `shop.example.test` capture:
+
+```text
+cirrus 0.1.0 · offline audit
+  pages:    1 total (1 live, 0 waf/blocked)
+  findings: 9 (3 error, 6 warning)
+  - checkout: mode=raw-pan-to-origin 3p_scripts=4 missing_sri=4 replay=yes
+  wrote sarif: report.sarif
+  wrote html: report.html
+```
+
+<img src="docs/report-preview.png" alt="Cirrus self-contained HTML security report generated from synthetic shop.example.test capture" width="880">
+
+## Commands
+
+- **`cirrus audit`** — Runs completely offline over saved HTML, response headers, JavaScript, and HAR files. Outputs JSON, SARIF 2.1.0 (for GitHub Code Scanning), Markdown, or a single-file HTML report.
+- **`cirrus verify`** — Runs controlled pre-commit checks against authorized staging hosts or local fixtures (`--emit-template` writes a reviewable spec offline before sending any request).
+- **`cirrus mcp`** — Exposes four deterministic audit tools over stdio MCP with a hard `4 KB` JSON response cap so raw HTML cannot flood an AI agent's context window.
+- **`cirrus report`** — Builds Markdown and self-contained HTML reports from existing surface JSON and optional active findings.
+
+## Safety boundaries
+
+Every guardrail is enforced in code:
+
+- **Offline by default:** `cirrus audit` and `cirrus report` make zero network requests.
+- **`$0` moved:** Payment-commit and destructive routes (`process.php`, `/charge`, `/pay`, `refund`, `void`, `delete`, unscoped `ajax.php`) are blocked, redirects are refused, request counts are capped, and Luhn-valid card numbers are rejected before any socket opens.
+- **No WAF bypass:** Blocked or challenged pages are logged separately as unreached.
+- **Proof separated from leads:** Confirmed client-side findings (backed by DOM, header, or HAR evidence) stay separate from server-side checks that require source or staging review.
+
+## Tests
+
+```bash
+python -I -m unittest discover -s tests -t . -v
+```
+
+All tests use synthetic `*.example.test` files and a local `127.0.0.1` mock server.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

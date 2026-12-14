@@ -1,0 +1,5 @@
+HTTP/2 200
+content-type: text/html; charset=utf-8
+content-security-policy-report-only: default-src 'self' 'unsafe-inline' https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.example.test https://www.googletagmanager.com
+set-cookie: PHPSESSID=synthetic_demo_session_001; Path=/
+x-frame-options: SAMEORIGIN

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Synthetic Checkout — shop.example.test</title>
+  <script src="https://cdn.example.test/vendor/jquery-3.4.1.min.js"></script>
+  <script src="https://www.googletagmanager.com/gtm.js?id=GTM-DEMO01"></script>
+  <script src="https://www.clarity.ms/tag/demo999"></script>
+  <script src="https://assets-public.s3.amazonaws.com/widgets/card-helper.js"></script>
+  <script src="/assets/checkout.js"></script>
+</head>
+<body>
+  <form id="payment-form" action="/checkout/process.php" method="post">
+    <input type="hidden" name="order_total" value="49.95">
+    <input type="hidden" name="shipping_fee" value="6.95">
+    <input type="text" name="email" autocomplete="email">
+    <input type="text" name="creditCardNumber" autocomplete="cc-number">
+    <input type="text" name="CVV" autocomplete="cc-csc">
+    <input type="text" name="expmonth" autocomplete="cc-exp-month">
+    <input type="text" name="expyear" autocomplete="cc-exp-year">
+    <button type="submit">Place Demo Order</button>
+  </form>
+</body>
+</html>
