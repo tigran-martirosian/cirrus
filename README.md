@@ -1,10 +1,21 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="brand/lockup-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="brand/lockup-light.png">
-  <img alt="Cirrus" src="brand/lockup-light.png" height="36">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/hero-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="brand/hero-light.png">
+    <img alt="Cirrus — Offline web supply-chain auditor and $0 MCP guard" src="brand/hero-light.png" width="540">
+  </picture>
+</p>
 
-<p>
+<p align="center"><b>English</b> | <a href="README.ru.md">Русский</a></p>
+
+<p align="center">
+  <a href="https://github.com/tigran-martirosian/cirrus/releases/latest"><img src="brand/badge-release.png" alt="release: v0.1.0" height="20"></a>
+  <a href="https://github.com/tigran-martirosian/cirrus/actions/workflows/ci.yml"><img src="https://github.com/tigran-martirosian/cirrus/actions/workflows/ci.yml/badge.svg" alt="CI" height="20"></a>
+  <a href="LICENSE"><img src="brand/badge-license.png" alt="license: MIT" height="20"></a>
+  <img src="brand/badge-python.png" alt="python: 3.11+ stdlib only" height="20">
+</p>
+
+<p align="center">
   <a href="#quickstart">Quickstart</a> ·
   <a href="#commands">Commands</a> ·
   <a href="#safety-boundaries">Safety</a> ·
@@ -66,7 +77,7 @@ Every guardrail is enforced in code:
 ## Tests
 
 ```bash
-python -I -m unittest discover -s tests -t . -v
+python -I -m unittest discover -s tests -t .
 ```
 
 All tests use synthetic `*.example.test` files and a local `127.0.0.1` mock server.
